@@ -1,0 +1,44 @@
+{
+  "test_name": "login_flow",
+  "description": "Verify that a registered user can log in and reach the dashboard.",
+  "app_url": "https://chatgpt.com/auth/login",
+  "base_url": "https://chatgpt.com",
+
+  "credentials": {
+    "email":    "genailab210@gmail.com",
+    "password": "Test1234!"
+  },
+
+  "flows": [
+    {
+      "name": "Successful Login",
+      "steps": [
+        "Navigate to the login page",
+        "Enter email address",
+        "Enter password",
+        "Click the login / Sign-in button",
+        "Verify the authenticated home page loads"
+      ],
+      "expected_outcomes": [
+        "User is redirected to the home/dashboard page",
+        "User avatar or name is visible",
+        "No error messages are shown"
+      ]
+    },
+    {
+      "name": "Failed Login — wrong password",
+      "steps": [
+        "Navigate to the login page",
+        "Enter valid email but wrong password",
+        "Click Sign-in",
+        "Observe error message"
+      ],
+      "expected_outcomes": [
+        "Error message is displayed",
+        "User stays on the login page"
+      ]
+    }
+  ],
+
+  "tags": ["smoke", "auth", "login"]
+}
